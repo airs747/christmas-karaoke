@@ -73,7 +73,7 @@
     </section>
     <section class="controls">
       <div class="search-wrapper">
-        <input type="text" id="searchInput" placeholder="Search song title, artist, 'duet', 'group'..." autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Search song title, artist, 'duet', 'group', 'piano'..." autocomplete="off" />
         <button id="clearSearch">&times;</button>
       </div>
       <div class="filter-pills" id="categoryPills">
@@ -82,6 +82,7 @@
         <button class="pill" data-cat="Modern Hits">Modern Hits</button>
         <button class="pill" data-cat="Rock & Classics">Rock &amp; Classics</button>
         <button class="pill" data-cat="Traditional Carols">Traditional Carols</button>
+        <button class="pill" data-cat="Piano / Acoustic">Piano / Acoustic</button>
         <button class="pill" data-cat="Duet / Group">Duet / Group</button>
       </div>
     </section>
@@ -92,8 +93,8 @@
     <main class="song-grid" id="songGrid"></main>
   </div>
   <script>
-    const qUrl = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " karaoke with lyrics")}`;
     const SONGS = [
+      // --- SING KING COMPILATIONS & VERIFIED STANDALONE TRACKS ---
       { id: 1, t: "Last Christmas", a: "Wham!", c: "Pop & Party", g: "Group", u: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=0s" },
       { id: 2, t: "All I Want for Christmas Is You", a: "Mariah Carey", c: "Pop & Party", g: "Party", u: "https://www.youtube.com/watch?v=PAzBM7vsnCk&t=275s" },
       { id: 3, t: "Jingle Bell Rock", a: "Bobby Helms", c: "Pop & Party", g: "Upbeat", u: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=274s" },
@@ -112,28 +113,78 @@
       { id: 16, t: "Santa Tell Me", a: "Ariana Grande", c: "Modern Hits", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=o7vYoRDYKKE&t=192s" },
       { id: 17, t: "Hallelujah (Christmas Version)", a: "Pentatonix", c: "Modern Hits", g: "Group", u: "https://www.youtube.com/watch?v=o7vYoRDYKKE&t=603s" },
       { id: 18, t: "Cold December Night", a: "Michael Buble", c: "Modern Hits", g: "Pop", u: "https://www.youtube.com/watch?v=o7vYoRDYKKE&t=404s" },
-      { id: 19, t: "Underneath the Tree", a: "Kelly Clarkson", c: "Modern Hits", g: "Upbeat", u: qUrl("Underneath the Tree Kelly Clarkson Sing King") },
-      { id: 20, t: "Snowman", a: "Sia", c: "Modern Hits", g: "TikTok Hit", u: qUrl("Snowman Sia Sing King") },
-      { id: 21, t: "Mary, Did You Know?", a: "Pentatonix", c: "Modern Hits", g: "Ballad", u: qUrl("Mary Did You Know Pentatonix Sing King") },
-      { id: 22, t: "Where Are You Christmas?", a: "Faith Hill", c: "Modern Hits", g: "Ballad", u: qUrl("Where Are You Christmas Faith Hill Sing King") },
-      { id: 23, t: "You Make It Feel Like Christmas", a: "Gwen Stefani & Blake Shelton", c: "Modern Hits", g: "Duet", u: qUrl("You Make It Feel Like Christmas Gwen Stefani Sing King") },
-      { id: 24, t: "Cozy Little Christmas", a: "Katy Perry", c: "Modern Hits", g: "Upbeat", u: qUrl("Cozy Little Christmas Katy Perry Sing King") },
+      { id: 19, t: "Underneath the Tree", a: "Kelly Clarkson", c: "Modern Hits", g: "Upbeat", u: "https://www.youtube.com/watch?v=IuRFu-PtvXw" },
+      { id: 20, t: "Snowman", a: "Sia", c: "Modern Hits", g: "TikTok Hit", u: "https://www.youtube.com/watch?v=7s_9ph5fkHA" },
+      { id: 21, t: "Mary, Did You Know?", a: "Pentatonix", c: "Modern Hits", g: "Ballad", u: "https://www.youtube.com/watch?v=-f2x_qnwCYU" },
+      { id: 22, t: "Where Are You Christmas?", a: "Faith Hill", c: "Modern Hits", g: "Ballad", u: "https://www.youtube.com/watch?v=AZJ7ztSm9X4" },
+      { id: 23, t: "You Make It Feel Like Christmas", a: "Gwen Stefani & Blake Shelton", c: "Modern Hits", g: "Duet", u: "https://www.youtube.com/watch?v=QBWzwiBjkv0" },
+      { id: 24, t: "Cozy Little Christmas", a: "Katy Perry", c: "Modern Hits", g: "Upbeat", u: "https://www.youtube.com/watch?v=rh2_pLfff_U" },
       { id: 25, t: "Do They Know It's Christmas?", a: "Band Aid", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=1966s" },
       { id: 26, t: "I Want a Hippopotamus for Christmas", a: "Gayla Peevey", c: "Rock & Classics", g: "Comedy", u: "https://www.youtube.com/watch?v=PAzBM7vsnCk&t=505s" },
-      { id: 27, t: "Driving Home for Christmas", a: "Chris Rea", c: "Rock & Classics", g: "Group", u: qUrl("Driving Home for Christmas Chris Rea Sing King") },
-      { id: 28, t: "Fairytale of New York", a: "The Pogues & Kirsty MacColl", c: "Rock & Classics", g: "Duet", u: qUrl("Fairytale of New York Sing King") },
-      { id: 29, t: "Merry Christmas Everyone", a: "Shakin' Stevens", c: "Rock & Classics", g: "Party", u: qUrl("Merry Christmas Everyone Shakin Stevens Sing King") },
-      { id: 30, t: "Happy Xmas (War Is Over)", a: "John Lennon & Yoko Ono", c: "Rock & Classics", g: "Group", u: qUrl("Happy Xmas War Is Over Sing King") },
-      { id: 31, t: "Step Into Christmas", a: "Elton John", c: "Rock & Classics", g: "Upbeat", u: qUrl("Step Into Christmas Elton John Sing King") },
-      { id: 32, t: "Wonderful Christmastime", a: "Paul McCartney", c: "Rock & Classics", g: "Group", u: qUrl("Wonderful Christmastime Paul McCartney Sing King") },
-      { id: 33, t: "Santa Claus Is Comin' to Town", a: "Bruce Springsteen", c: "Rock & Classics", g: "Rock", u: qUrl("Santa Claus Is Comin to Town Bruce Springsteen") },
-      { id: 34, t: "Blue Christmas", a: "Elvis Presley", c: "Rock & Classics", g: "Classic", u: qUrl("Blue Christmas Elvis Presley Sing King") },
+      { id: 27, t: "Driving Home for Christmas", a: "Chris Rea", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=4v6_CbUv90A" },
+      { id: 28, t: "Fairytale of New York", a: "The Pogues & Kirsty MacColl", c: "Rock & Classics", g: "Duet", u: "https://www.youtube.com/watch?v=9uGuvWL4EwI" },
+      { id: 29, t: "Merry Christmas Everyone", a: "Shakin' Stevens", c: "Rock & Classics", g: "Party", u: "https://www.youtube.com/watch?v=aZdy387CjAo" },
+      { id: 30, t: "Happy Xmas (War Is Over)", a: "John Lennon & Yoko Ono", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=lNjst3_J0To" },
+      { id: 31, t: "Step Into Christmas", a: "Elton John", c: "Rock & Classics", g: "Upbeat", u: "https://www.youtube.com/watch?v=i-CBTc083iU" },
+      { id: 32, t: "Wonderful Christmastime", a: "Paul McCartney", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=VcbVD6F_BTc" },
+      { id: 33, t: "Santa Claus Is Comin' to Town", a: "Bruce Springsteen", c: "Rock & Classics", g: "Rock", u: "https://www.youtube.com/watch?v=GOpKVOeSbDI" },
+      { id: 34, t: "Blue Christmas", a: "Elvis Presley", c: "Rock & Classics", g: "Classic", u: "https://www.youtube.com/watch?v=YWcVrKeOVY8" },
       { id: 35, t: "Jingle Bells", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=151s" },
       { id: 36, t: "Deck the Halls", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=418s" },
       { id: 37, t: "The Twelve Days of Christmas", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=819s" },
       { id: 38, t: "Frosty the Snowman", a: "Traditional", c: "Traditional Carols", g: "Fun", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=681s" },
       { id: 39, t: "Silver Bells", a: "Traditional", c: "Traditional Carols", g: "Classic", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=259s" },
-      { id: 40, t: "We Wish You a Merry Christmas", a: "Traditional", c: "Traditional Carols", g: "Finale / Group", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=1089s" }
+      { id: 40, t: "We Wish You a Merry Christmas", a: "Traditional", c: "Traditional Carols", g: "Finale / Group", u: "https://www.youtube.com/watch?v=jT3j6cOCMKk&t=1089s" },
+
+      // --- STINGRAY 2-HOUR NON-STOP COMPILATION (foC54AyHWP0) ---
+      { id: 41, t: "It's the Most Wonderful Time of the Year (Stingray)", a: "Andy Williams", c: "Pop & Party", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=0s" },
+      { id: 42, t: "Jingle Bells (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=155s" },
+      { id: 43, t: "Silver Bells (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=259s" },
+      { id: 44, t: "Deck the Halls (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=424s" },
+      { id: 45, t: "Winter Wonderland (Stingray)", a: "Traditional", c: "Pop & Party", g: "Upbeat", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=528s" },
+      { id: 46, t: "Frosty the Snowman (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Fun", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=682s" },
+      { id: 47, t: "The Twelve Days of Christmas (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=823s" },
+      { id: 48, t: "We Wish You a Merry Christmas (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Finale / Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=1092s" },
+      { id: 49, t: "Feliz Navidad (Stingray)", a: "Jose Feliciano", c: "Pop & Party", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=1352s" },
+      { id: 50, t: "Sleigh Ride (Stingray)", a: "Johnny Mathis", c: "Pop & Party", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=1543s" },
+      { id: 51, t: "All I Want for Christmas Is You (Stingray)", a: "Mariah Carey", c: "Pop & Party", g: "Party", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=1722s" },
+      { id: 52, t: "Do They Know It's Christmas? (Stingray)", a: "Band Aid", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=1952s" },
+      { id: 53, t: "Happy Xmas (War Is Over) (Stingray)", a: "John Lennon & Yoko Ono", c: "Rock & Classics", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=2192s" },
+      { id: 54, t: "I Want a Hippopotamus for Christmas (Stingray)", a: "Gayla Peevey", c: "Rock & Classics", g: "Comedy", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=2426s" },
+      { id: 55, t: "Jingle Bell Rock (Stingray)", a: "Bobby Helms", c: "Pop & Party", g: "Upbeat", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=2587s" },
+      { id: 56, t: "You're a Mean One, Mr. Grinch", a: "Thurl Ravenscroft", c: "Rock & Classics", g: "Comedy", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=2723s" },
+      { id: 57, t: "Silent Night (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=2927s" },
+      { id: 58, t: "Do You Hear What I Hear?", a: "Traditional", c: "Traditional Carols", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3125s" },
+      { id: 59, t: "Here Comes Santa Claus", a: "Gene Autry", c: "Pop & Party", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3301s" },
+      { id: 60, t: "Santa Claus Is Comin' to Town (Stingray)", a: "Traditional", c: "Pop & Party", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3426s" },
+      { id: 61, t: "Let It Snow! Let It Snow! Let It Snow! (Stingray)", a: "Dean Martin", c: "Pop & Party", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3579s" },
+      { id: 62, t: "Last Christmas (Stingray)", a: "Wham!", c: "Pop & Party", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3690s" },
+      { id: 63, t: "Baby, It's Cold Outside (Stingray)", a: "Duet", c: "Pop & Party", g: "Duet", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=3965s" },
+      { id: 64, t: "Hallelujah (Stingray)", a: "Pentatonix", c: "Modern Hits", g: "Group", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=4144s" },
+      { id: 65, t: "Cold December Night (Stingray)", a: "Michael Buble", c: "Modern Hits", g: "Pop", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=4421s" },
+      { id: 66, t: "Mistletoe (Stingray)", a: "Justin Bieber", c: "Modern Hits", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=4624s" },
+      { id: 67, t: "Santa Tell Me (Stingray)", a: "Ariana Grande", c: "Modern Hits", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=4813s" },
+      { id: 68, t: "O Holy Night (Stingray)", a: "Traditional", c: "Traditional Carols", g: "Big Vocals", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=5024s" },
+      { id: 69, t: "Blue Christmas (Stingray)", a: "Elvis Presley", c: "Rock & Classics", g: "Classic", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=5288s" },
+      { id: 70, t: "All I Want for Christmas Is My Two Front Teeth", a: "Spike Jones", c: "Rock & Classics", g: "Comedy", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=5433s" },
+      { id: 71, t: "Christmas in Hollis", a: "Run-D.M.C.", c: "Rock & Classics", g: "Hip-Hop / Fun", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=5630s" },
+      { id: 72, t: "My Only Wish (This Year)", a: "Britney Spears", c: "Pop & Party", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=5817s" },
+      { id: 73, t: "Last Christmas (Taylor Swift Version)", a: "Taylor Swift", c: "Modern Hits", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=6082s" },
+      { id: 74, t: "Santa Claus Is Coming to Town (Justin Bieber)", a: "Justin Bieber", c: "Modern Hits", g: "Youth Favorite", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=6289s" },
+      { id: 75, t: "Like It's Christmas", a: "Jonas Brothers", c: "Modern Hits", g: "Upbeat", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=6508s" },
+      { id: 76, t: "Merry Christmas, Baby", a: "Christina Aguilera & Dr. John", c: "Rock & Classics", g: "Duet", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=6714s" },
+      { id: 77, t: "Cuddle Up, Cozy Down Christmas", a: "Dolly Parton & Michael Buble", c: "Pop & Party", g: "Duet", u: "https://www.youtube.com/watch?v=foC54AyHWP0&t=7067s" },
+
+      // --- KARAOKEYSPH MALE KEY PIANO MEDLEY (BoDOHiDgO4Y) & EXTRA DUETS ---
+      { id: 78, t: "Santa, Can't You Hear Me", a: "Kelly Clarkson & Ariana Grande", c: "Modern Hits", g: "Duet", u: "https://www.youtube.com/watch?v=Yx-4M3SCkpk" },
+      { id: 79, t: "O Holy Night (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Ballad", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=0s" },
+      { id: 80, t: "Have Yourself a Merry Little Christmas (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Ballad", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=132s" },
+      { id: 81, t: "Mary, Did You Know? (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Ballad", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=277s" },
+      { id: 82, t: "Last Christmas (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Ballad", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=397s" },
+      { id: 83, t: "Silent Night (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Group", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=537s" },
+      { id: 84, t: "Snowman (Piano / Male Key)", a: "Sia / KaraoKeysPH", c: "Piano / Acoustic", g: "Ballad", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=602s" },
+      { id: 85, t: "Do You Want to Build a Snowman? (Piano / Male Key)", a: "Frozen / KaraoKeysPH", c: "Piano / Acoustic", g: "Fun", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=693s" },
+      { id: 86, t: "The First Noel (Piano / Male Key)", a: "KaraoKeysPH", c: "Piano / Acoustic", g: "Group", u: "https://www.youtube.com/watch?v=BoDOHiDgO4Y&t=776s" }
     ];
 
     let activeCategory = "All", searchQuery = "", hideSung = false;
