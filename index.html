@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Youth Karaoke Songbook</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    button.btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button.btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Up Next Queue */
+    .queue-bar {
+      background: #172033;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .queue-bar.active {
+      display: block;
+    }
+
+    .queue-header {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .queue-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .queue-pill a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .queue-pill a:hover {
+      color: var(--gold);
+    }
+
+    .queue-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .queue-remove:hover {
+      color: var(--accent);
+    }
+
+    /* Search & Filters */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.9rem 2.75rem 0.9rem 1.1rem;
+      font-size: 1.05rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--blue);
+    }
+
+    #clearSearch {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stats-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Song Grid */
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .song-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.12s, border-color 0.15s, opacity 0.2s;
+    }
+
+    .song-card:hover {
+      border-color: #475569;
+      background: var(--surface-hover);
+    }
+
+    .song-card.sung {
+      opacity: 0.52;
+      border-style: dashed;
+    }
+
+    .song-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .song-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .song-artist {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: #0f172a;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.duet {
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+
+    .badge.group {
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge.sung-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .play-btn {
+      flex: 1;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .play-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .queue-btn {
+      background: #0f172a;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .queue-btn:hover {
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.4rem; }
+      .song-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🎄 Christmas Youth Karaoke</h1>
+        <p class="subtitle">Click any song to launch it in the projector window (<code>karaoke_player</code>)</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" id="toggleSungBtn">Hide Sung Songs</button>
+        <button class="btn-secondary" id="resetSungBtn">Reset Sung History</button>
+      </div>
+    </header>
+
+    <!-- Up Next Queue -->
+    <section class="queue-bar" id="queueBar">
+      <div class="queue-header">
+        <span>🎤 Up Next Queue</span>
+        <button class="queue-remove" id="clearQueueBtn" title="Clear queue" style="font-size:0.8rem;">Clear all</button>
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </section>
+
+    <!-- Search & Category Filters -->
+    <section class="controls">
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search song title, artist, 'duet', 'group', 'mariah'..."
+          autocomplete="off"
+          autofocus
+        />
+        <button id="clearSearch" title="Clear search">&times;</button>
+      </div>
+
+      <div class="filter-pills" id="categoryPills">
+        <button class="pill active" data-cat="All">All Songs</button>
+        <button class="pill" data-cat="Pop & Party Classics">Pop &amp; Party Classics</button>
+        <button class="pill" data-cat="Modern Youth Hits">Modern Youth Hits</button>
+        <button class="pill" data-cat="Rock, Soul & Nostalgia">Rock, Soul &amp; Nostalgia</button>
+        <button class="pill" data-cat="Traditional Carols">Traditional Carols</button>
+        <button class="pill" data-cat="Duet / Group">Duet / Group</button>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <span id="resultCount">Showing 0 songs</span>
+      <span>Tip: Press <strong>/</strong> anytime to search</span>
+    </div>
+
+    <main class="song-grid" id="songGrid"></main>
+  </div>
+
+  <script>
+    const SONGS = [
+      // --- POP & PARTY CLASSICS (Verified Sing King Medley & Classics) ---
+      { id: 1, title: "Last Christmas", artist: "Wham!", category: "Pop & Party Classics", tag: "Group", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=0s", note: "Medley 0:00" },
+      { id: 2, title: "All I Want for Christmas Is You", artist: "Mariah Carey", category: "Pop & Party Classics", tag: "Party", url: "https://www.youtube.com/watch?v=PAzBM7vsnCk&t=275s", note: "Medley 4:35" },
+      { id: 3, title: "Jingle Bell Rock", artist: "Bobby Helms", category: "Pop & Party Classics", tag: "Upbeat", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=274s", note: "Medley 4:34" },
+      { id: 4, title: "Rockin' Around the Christmas Tree", artist: "Brenda Lee", category: "Pop & Party Classics", tag: "Upbeat", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=680s", note: "Medley 11:20" },
+      { id: 5, title: "Feliz Navidad", artist: "José Feliciano", category: "Pop & Party Classics", tag: "Group", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=1426s", note: "Medley 23:46" },
+      { id: 6, title: "It's Beginning to Look a Lot Like Christmas", artist: "Michael Bublé", category: "Pop & Party Classics", tag: "Crooner", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=1608s", note: "Medley 26:48" },
+      { id: 7, title: "It's the Most Wonderful Time of the Year", artist: "Andy Williams", category: "Pop & Party Classics", tag: "Classic", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=2323s", note: "Medley 38:43" },
+      { id: 8, title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin", category: "Pop & Party Classics", tag: "Classic", url: "https://www.youtube.com/watch?v=e1jj5livjZQ&t=977s", note: "Medley 16:17" },
+      { id: 9, title: "Have Yourself a Merry Little Christmas", artist: "Michael Bublé", category: "Pop & Party Classics", tag: "Ballad", url: "
